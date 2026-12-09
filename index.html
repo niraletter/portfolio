@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -15,11 +15,9 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Rock+Salt&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
+  <script>try{var t=localStorage.getItem("n1r4-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body>
-  <!-- Pure CSS Dark / Light Mode Toggle (unchecked = dark, checked = light) -->
-  <input type="checkbox" id="theme-toggle" class="sr-only" aria-label="Toggle light mode" />
-
   <div data-site>
     <a href="#content" class="skip-link">Skip to content</a>
 
@@ -47,11 +45,10 @@
         </nav>
 
         <div class="header-controls">
-          <label for="theme-toggle" class="theme-pill" title="Switch dark / light theme">
+          <button type="button" id="theme-toggle-btn" class="theme-pill" title="Toggle Dark / Light (press T to cycle Linux themes)">
             <span class="theme-dot" aria-hidden="true"></span>
-            <span class="label-dark">DARK</span>
-            <span class="label-light">LIGHT</span>
-          </label>
+            <span id="theme-pill-label">DARK</span>
+          </button>
 
           <span class="header-divider" aria-hidden="true"></span>
 
@@ -125,21 +122,8 @@
           <section id="ai" class="doc-section">
             <h2>AI</h2>
             <p class="body-p">
-              Agentic AI is part of how I build, iterate, and ship. Less boilerplate, more time thinking about architecture and making cool things.
+              Currently using <code>Codex</code> and <code>Neon</code> AI agents to build and ship faster.
             </p>
-
-            <div class="ai-grid">
-              <div class="ai-card">
-                <span class="ai-tag">AGENT // CLI</span>
-                <span class="ai-title">Codex</span>
-                <p class="ai-desc">Autonomous coding workflows, fast iteration, and shipping end-to-end changes from the terminal.</p>
-              </div>
-              <div class="ai-card">
-                <span class="ai-tag">MODEL // DAILY</span>
-                <span class="ai-title">Neon</span>
-                <p class="ai-desc">Current go-to model for deep reasoning, system design, and pairing across backend and frontend tasks.</p>
-              </div>
-            </div>
           </section>
 
           <!-- TECH STACK I USE -->
@@ -413,7 +397,7 @@
             <div class="footer-row">
               <span>&copy; 2026 N1R4</span>
               <div class="footer-links">
-                <label for="theme-toggle" class="footer-action">Switch theme</label>
+                <button type="button" id="cycle-theme-btn" class="footer-action" title="Cycle Linux themes (T)">Themes [T]</button>
                 <a href="https://github.com/niraletter" target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
             </div>
@@ -422,5 +406,72 @@
       </main>
     </div>
   </div>
+
+  <!-- Minimal theme toast when pressing T -->
+  <div id="theme-toast" class="theme-toast" role="status" aria-live="polite"></div>
+
+  <!-- Tiny theme cycler (only for T shortcut + Dark/Light button) -->
+  <script>
+    (function () {
+      var themes = [
+        { id: "dark", label: "DARK", name: "Dark" },
+        { id: "light", label: "LIGHT", name: "Light" },
+        { id: "tokyo-night", label: "TOKYO", name: "Tokyo Night" },
+        { id: "catppuccin", label: "CATPPUCCIN", name: "Catppuccin Mocha" },
+        { id: "gruvbox", label: "GRUVBOX", name: "Gruvbox" },
+        { id: "nord", label: "NORD", name: "Nord" },
+        { id: "everforest", label: "EVERFOREST", name: "Everforest" },
+        { id: "rose-pine", label: "ROSE PINE", name: "Rosé Pine" },
+        { id: "kanagawa", label: "KANAGAWA", name: "Kanagawa" }
+      ];
+      var root = document.documentElement;
+      var pillBtn = document.getElementById("theme-toggle-btn");
+      var pillLabel = document.getElementById("theme-pill-label");
+      var cycleBtn = document.getElementById("cycle-theme-btn");
+      var toast = document.getElementById("theme-toast");
+      var toastTimer;
+
+      function currentId() {
+        return root.getAttribute("data-theme") || "dark";
+      }
+
+      function applyTheme(id, notify) {
+        var found = themes.find(function (t) { return t.id === id; }) || themes[0];
+        root.setAttribute("data-theme", found.id);
+        try { localStorage.setItem("n1r4-theme", found.id); } catch (e) {}
+        if (pillLabel) pillLabel.textContent = found.id === "light" ? "LIGHT" : "DARK";
+        if (notify && toast) {
+          toast.textContent = "[T] " + found.name;
+          toast.classList.add("is-visible");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove("is-visible"); }, 1500);
+        }
+      }
+
+      function cycleLinuxTheme() {
+        var cur = currentId();
+        var idx = themes.findIndex(function (t) { return t.id === cur; });
+        var next = themes[(idx + 1) % themes.length];
+        applyTheme(next.id, true);
+      }
+
+      if (pillBtn) {
+        pillBtn.addEventListener("click", function () {
+          applyTheme(currentId() === "light" ? "dark" : "light", false);
+        });
+      }
+      if (cycleBtn) {
+        cycleBtn.addEventListener("click", cycleLinuxTheme);
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        var tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key === "t" || e.key === "T") cycleLinuxTheme();
+      });
+
+      applyTheme(currentId(), false);
+    })();
+  </script>
 </body>
 </html>
