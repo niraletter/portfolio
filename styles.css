@@ -1004,12 +1004,26 @@ code {
 }
 
 /* ==========================================================================
-   Tech Stack (Flush-Aligned Minimal Chips — Icon + Name Only)
+   Tech Stack (Stepped Cascade: 4 cols -> 3 cols -> 2 cols, uniform card width)
    ========================================================================== */
 .stack-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.5rem;
+}
+
+.stack-list.tier-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+}
+
+.stack-list.tier-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: calc(75% - 0.125rem);
+}
+
+.stack-list.tier-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: calc(50% - 0.25rem);
 }
 
 .stack-card {
@@ -1554,8 +1568,11 @@ html[data-theme="light"] .stack-card img.invert-on-dark {
     grid-template-columns: 1fr;
   }
 
-  .stack-list {
+  .stack-list.tier-4,
+  .stack-list.tier-3,
+  .stack-list.tier-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
   }
 
   .wip-top-row {
