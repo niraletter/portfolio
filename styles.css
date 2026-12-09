@@ -857,6 +857,42 @@ h3:target {
   color: var(--text-strong);
 }
 
+/* Clean, un-boxed inline highlight for AI agent names (theme-reactive underline) */
+.cool-term {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.94em;
+  font-style: italic;
+  color: var(--text-strong);
+  padding-bottom: 1px;
+  cursor: var(--mac-pointer);
+  transition: color 180ms ease, transform 200ms var(--ease-spring);
+}
+
+.cool-term::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--accent);
+  opacity: 0.55;
+  transform-origin: left;
+  transition: opacity 180ms ease, transform 220ms var(--ease-out);
+}
+
+.cool-term:hover {
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.cool-term:hover::after {
+  opacity: 1;
+  transform: scaleX(1.04);
+}
+
 .docs-article h2 {
   font-family: var(--font-mono);
   font-size: var(--fs-title);
