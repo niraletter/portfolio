@@ -180,6 +180,7 @@ label:active,
 summary:active,
 .stack-card:active,
 .ai-card:active,
+.contact-card:active,
 .env-cell:active,
 .css-cube-stage:active {
   cursor: var(--mac-pointer-click) !important;
@@ -304,7 +305,10 @@ summary:active,
 }
 
 .header-main {
-  padding-inline: 2.75rem var(--edge);
+  width: 100%;
+  max-width: calc(48rem + 5rem);
+  margin: 0 auto;
+  padding-inline: 2.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -594,12 +598,14 @@ summary:active,
    Main Article Column
    ========================================================================== */
 .docs-content {
-  padding: 2rem var(--edge) 5rem 2.75rem;
+  padding: 2.25rem 2.5rem 5rem;
   min-width: 0;
 }
 
 .docs-article {
+  width: 100%;
   max-width: 48rem;
+  margin: 0 auto;
 }
 
 .doc-section {
@@ -650,7 +656,9 @@ h3:target {
 
 .page-header .lead {
   font-size: var(--fs-lead);
-  line-height: 1.6;
+  line-height: 1.65;
+  max-width: 60ch;
+  text-wrap: pretty;
   color: var(--text);
   margin-bottom: 1.25rem;
 }
@@ -685,7 +693,9 @@ h3:target {
 .body-p {
   color: var(--text);
   font-size: var(--fs-read);
-  line-height: 1.65;
+  line-height: 1.7;
+  max-width: 62ch;
+  text-wrap: pretty;
   margin-bottom: 1.25rem;
 }
 
@@ -1195,6 +1205,87 @@ code {
 }
 
 /* ==========================================================================
+   Contact Cards
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  margin-top: 1.25rem;
+}
+
+.contact-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.2rem 1.25rem;
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 240ms var(--ease-spring),
+    box-shadow 180ms ease;
+}
+
+.contact-card:hover {
+  z-index: 2;
+  background: var(--bg-weak);
+  transform: translateY(-2px);
+  box-shadow: var(--press-shadow);
+}
+
+.contact-card:active {
+  transform: translateY(1px) scale(0.975);
+  background: var(--bg-weaker);
+  box-shadow: 0 0 0 3px var(--press-halo);
+}
+
+.contact-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  color: var(--text-strong);
+}
+
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-arrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-ui);
+  color: var(--text-faint);
+  transition: transform 200ms var(--ease-spring), color 150ms ease;
+}
+
+.contact-card:hover .contact-arrow {
+  color: var(--text-strong);
+  transform: translate(2px, -2px);
+}
+
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+.contact-value {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--text-strong);
+  word-break: break-all;
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 .docs-footer {
@@ -1305,7 +1396,8 @@ code {
     padding: 1.5rem 1.25rem 4rem;
   }
 
-  .ai-grid {
+  .ai-grid,
+  .contact-grid {
     grid-template-columns: 1fr;
   }
 
