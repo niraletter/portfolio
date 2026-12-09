@@ -814,12 +814,47 @@ h3:target {
   max-width: 60ch;
   text-wrap: pretty;
   color: var(--text);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
-.page-header .lead em {
-  color: var(--text-strong);
+.doc-quote {
+  margin: 0 0 1.5rem;
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  border-left: 2px solid var(--border-strong);
+  max-width: 56ch;
+}
+
+.doc-quote p {
+  font-size: var(--fs-read);
   font-style: italic;
+  color: var(--text-strong);
+  line-height: 1.55;
+  margin-bottom: 0.3rem;
+}
+
+.doc-quote footer {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  color: var(--text-faint);
+}
+
+.doc-quote cite {
+  font-style: normal;
+}
+
+.doc-quote a {
+  color: var(--text-weak);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.doc-quote a:hover {
+  color: var(--text-strong);
+}
+
+.setup-italic {
+  font-style: italic;
+  color: var(--text-strong);
 }
 
 .docs-article h2 {
