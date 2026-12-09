@@ -290,7 +290,7 @@ html[data-theme="kanagawa"] {
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   background-color: var(--bg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -692,61 +692,26 @@ summary:active,
   transform: translateX(2px) scale(0.96);
 }
 
-/* Pure-CSS Active Nav State via :has(:target) (Zero JS!) */
-[data-site]:not(:has(.doc-section:target, h3:target)) .docs-nav a[href="#intro"],
-[data-site]:has(#intro:target) .docs-nav a[href="#intro"],
-[data-site]:has(#ai:target) .docs-nav a[href="#ai"],
-[data-site]:has(#tech-stack:target) .docs-nav a[href="#tech-stack"],
-[data-site]:has(#projects:target) .docs-nav a[href="#projects"],
-[data-site]:has(#contact:target) .docs-nav a[href="#contact"],
-[data-site]:has(#stack-frontend:target) .docs-nav a[href="#stack-frontend"],
-[data-site]:has(#stack-backend:target) .docs-nav a[href="#stack-backend"],
-[data-site]:has(#stack-systems:target) .docs-nav a[href="#stack-systems"] {
+/* Active Nav State (sidebar [-] + top tab underline) */
+.docs-nav a[aria-current="page"] {
   color: var(--text-strong);
   -webkit-text-stroke: var(--title-stroke);
 }
 
-[data-site]:not(:has(.doc-section:target, h3:target)) .docs-nav a[href="#intro"] .box,
-[data-site]:has(#intro:target) .docs-nav a[href="#intro"] .box,
-[data-site]:has(#ai:target) .docs-nav a[href="#ai"] .box,
-[data-site]:has(#tech-stack:target) .docs-nav a[href="#tech-stack"] .box,
-[data-site]:has(#projects:target) .docs-nav a[href="#projects"] .box,
-[data-site]:has(#contact:target) .docs-nav a[href="#contact"] .box,
-[data-site]:has(#stack-frontend:target) .docs-nav a[href="#stack-frontend"] .box,
-[data-site]:has(#stack-backend:target) .docs-nav a[href="#stack-backend"] .box,
-[data-site]:has(#stack-systems:target) .docs-nav a[href="#stack-systems"] .box {
+.docs-nav a[aria-current="page"] .box {
   color: var(--text-strong);
   -webkit-text-stroke: 0;
 }
 
-[data-site]:not(:has(.doc-section:target, h3:target)) .docs-nav a[href="#intro"] .fill::before,
-[data-site]:has(#intro:target) .docs-nav a[href="#intro"] .fill::before,
-[data-site]:has(#ai:target) .docs-nav a[href="#ai"] .fill::before,
-[data-site]:has(#tech-stack:target) .docs-nav a[href="#tech-stack"] .fill::before,
-[data-site]:has(#projects:target) .docs-nav a[href="#projects"] .fill::before,
-[data-site]:has(#contact:target) .docs-nav a[href="#contact"] .fill::before,
-[data-site]:has(#stack-frontend:target) .docs-nav a[href="#stack-frontend"] .fill::before,
-[data-site]:has(#stack-backend:target) .docs-nav a[href="#stack-backend"] .fill::before,
-[data-site]:has(#stack-systems:target) .docs-nav a[href="#stack-systems"] .fill::before {
+.docs-nav a[aria-current="page"] .fill::before {
   opacity: 1;
 }
 
-/* Matching active underline on top header tabs */
-[data-site]:not(:has(.doc-section:target, h3:target)) .header-tabs a[href="#intro"],
-[data-site]:has(#intro:target) .header-tabs a[href="#intro"],
-[data-site]:has(#ai:target) .header-tabs a[href="#ai"],
-[data-site]:has(#tech-stack:target, #stack-frontend:target, #stack-backend:target, #stack-systems:target) .header-tabs a[href="#tech-stack"],
-[data-site]:has(#projects:target) .header-tabs a[href="#projects"],
-[data-site]:has(#contact:target) .header-tabs a[href="#contact"] {
+.header-tabs a[aria-current="page"] {
   color: var(--text-strong);
 }
 
-[data-site]:not(:has(.doc-section:target, h3:target)) .header-tabs a[href="#intro"]::after,
-[data-site]:has(#intro:target) .header-tabs a[href="#intro"]::after,
-[data-site]:has(#ai:target) .header-tabs a[href="#ai"]::after,
-[data-site]:has(#tech-stack:target, #stack-frontend:target, #stack-backend:target, #stack-systems:target) .header-tabs a[href="#tech-stack"]::after,
-[data-site]:has(#projects:target) .header-tabs a[href="#projects"]::after,
-[data-site]:has(#contact:target) .header-tabs a[href="#contact"]::after {
+.header-tabs a[aria-current="page"]::after {
   transform: scaleX(1);
 }
 
@@ -770,24 +735,6 @@ summary:active,
   margin-top: 3.75rem;
   padding-top: 2.5rem;
   border-top: 1px solid var(--border);
-}
-
-/* Subtle visual focus pulse when jumping to a section from the sidebar */
-.doc-section:target > h2,
-.doc-section:target h1,
-h3:target {
-  animation: target-arrive 520ms var(--ease-out);
-}
-
-@keyframes target-arrive {
-  0% {
-    opacity: 0.45;
-    transform: translateX(-4px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
 }
 
 .page-header h1 {
@@ -1190,23 +1137,9 @@ html[data-theme="light"] .stack-card img.invert-on-dark {
 .status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
   color: var(--text-strong);
   font-size: var(--fs-micro);
   letter-spacing: 0.06em;
-}
-
-.pulse-square {
-  width: 7px;
-  height: 7px;
-  background: var(--status-warn);
-  display: inline-block;
-  animation: blink-square 1.2s steps(2, start) infinite;
-}
-
-@keyframes blink-square {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
 }
 
 .wip-body {
