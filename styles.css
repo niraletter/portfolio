@@ -1004,24 +1004,34 @@ code {
 }
 
 /* ==========================================================================
-   Tech Stack (Clean Minimal Chips — Icon + Name Only)
+   Tech Stack (Flush-Aligned Minimal Chips — Icon + Name Only)
    ========================================================================== */
 .stack-list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 0.5rem;
 }
 
+.stack-list.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stack-list.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .stack-card {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.45rem 0.75rem;
+  gap: 0.6rem;
+  padding: 0.55rem 0.85rem;
   background: var(--bg);
   border: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: var(--fs-meta);
   color: var(--text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: var(--mac-pointer);
   user-select: none;
   transition:
@@ -1549,6 +1559,11 @@ html[data-theme="light"] .stack-card img.invert-on-dark {
   .ai-grid,
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .stack-list.cols-4,
+  .stack-list.cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .wip-top-row {
