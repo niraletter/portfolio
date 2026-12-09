@@ -76,11 +76,11 @@
           <nav class="docs-nav">
             <div class="nav-group">
               <ul>
-                <li><a href="#intro"><span class="box">[<span class="fill"></span>]</span><span>Intro</span></a></li>
-                <li><a href="#ai"><span class="box">[<span class="fill"></span>]</span><span>AI</span></a></li>
-                <li><a href="#tech-stack"><span class="box">[<span class="fill"></span>]</span><span>Tech Stack</span></a></li>
-                <li><a href="#projects"><span class="box">[<span class="fill"></span>]</span><span>Projects</span></a></li>
-                <li><a href="#contact"><span class="box">[<span class="fill"></span>]</span><span>Contact</span></a></li>
+                <li><a href="#intro"><span class="box">[<span class="num">1</span>]</span><span>Intro</span></a></li>
+                <li><a href="#ai"><span class="box">[<span class="num">2</span>]</span><span>AI</span></a></li>
+                <li><a href="#tech-stack"><span class="box">[<span class="num">3</span>]</span><span>Tech Stack</span></a></li>
+                <li><a href="#projects"><span class="box">[<span class="num">4</span>]</span><span>Projects</span></a></li>
+                <li><a href="#contact"><span class="box">[<span class="num">5</span>]</span><span>Contact</span></a></li>
               </ul>
             </div>
           </nav>
@@ -90,11 +90,11 @@
         <nav class="docs-nav desktop-nav">
           <div class="nav-group">
             <ul>
-              <li><a href="#intro"><span class="box">[<span class="fill"></span>]</span><span>Intro</span></a></li>
-              <li><a href="#ai"><span class="box">[<span class="fill"></span>]</span><span>AI</span></a></li>
-              <li><a href="#tech-stack"><span class="box">[<span class="fill"></span>]</span><span>Tech Stack</span></a></li>
-              <li><a href="#projects"><span class="box">[<span class="fill"></span>]</span><span>Projects</span></a></li>
-              <li><a href="#contact"><span class="box">[<span class="fill"></span>]</span><span>Contact</span></a></li>
+              <li><a href="#intro"><span class="box">[<span class="num">1</span>]</span><span>Intro</span></a></li>
+              <li><a href="#ai"><span class="box">[<span class="num">2</span>]</span><span>AI</span></a></li>
+              <li><a href="#tech-stack"><span class="box">[<span class="num">3</span>]</span><span>Tech Stack</span></a></li>
+              <li><a href="#projects"><span class="box">[<span class="num">4</span>]</span><span>Projects</span></a></li>
+              <li><a href="#contact"><span class="box">[<span class="num">5</span>]</span><span>Contact</span></a></li>
             </ul>
           </div>
         </nav>
@@ -347,48 +347,64 @@
       if (cycleBtn) {
         cycleBtn.addEventListener("click", cycleLinuxTheme);
       }
-      document.addEventListener("keydown", function (e) {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        var tag = (e.target && e.target.tagName) || "";
-        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-        if (e.key === "t" || e.key === "T") cycleLinuxTheme();
-      });
-
-      applyTheme(currentId(), false);
-
       // Fast, crisp, eye-friendly smooth scroll (220ms ease-out cubic)
+      var sectionHashes = ["#intro", "#ai", "#tech-stack", "#projects", "#contact"];
       var scrollRaf = 0;
+
       function markActive(hash) {
         document.querySelectorAll(".docs-nav a, .header-tabs a").forEach(function (a) {
           if (a.getAttribute("href") === hash) a.setAttribute("aria-current", "page");
           else a.removeAttribute("aria-current");
         });
       }
+
+      function scrollToHash(hash) {
+        if (!hash || hash === "#") return;
+        var target = document.querySelector(hash);
+        if (!target) return;
+        if (scrollRaf) cancelAnimationFrame(scrollRaf);
+        markActive(hash);
+        var headerH = (document.querySelector(".site-header")?.offsetHeight || 72) + 28;
+        var startY = window.scrollY;
+        var endY = Math.max(0, target.getBoundingClientRect().top + startY - headerH);
+        var dist = endY - startY;
+        var dur = 220;
+        var t0 = performance.now();
+        history.replaceState(null, "", hash);
+        function step(now) {
+          var p = Math.min(1, (now - t0) / dur);
+          var ease = 1 - Math.pow(1 - p, 3);
+          window.scrollTo(0, startY + dist * ease);
+          if (p < 1) scrollRaf = requestAnimationFrame(step);
+        }
+        scrollRaf = requestAnimationFrame(step);
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        var tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key === "t" || e.key === "T") {
+          cycleLinuxTheme();
+          return;
+        }
+        var num = parseInt(e.key, 10);
+        if (num >= 1 && num <= sectionHashes.length) {
+          e.preventDefault();
+          scrollToHash(sectionHashes[num - 1]);
+        }
+      });
+
+      applyTheme(currentId(), false);
       markActive(location.hash || "#intro");
 
       document.querySelectorAll('a[href^="#"]').forEach(function (link) {
         link.addEventListener("click", function (e) {
           var hash = link.getAttribute("href");
           if (!hash || hash === "#") return;
-          var target = document.querySelector(hash);
-          if (!target) return;
+          if (!document.querySelector(hash)) return;
           e.preventDefault();
-          if (scrollRaf) cancelAnimationFrame(scrollRaf);
-          markActive(hash);
-          var headerH = (document.querySelector(".site-header")?.offsetHeight || 72) + 28;
-          var startY = window.scrollY;
-          var endY = Math.max(0, target.getBoundingClientRect().top + startY - headerH);
-          var dist = endY - startY;
-          var dur = 220;
-          var t0 = performance.now();
-          history.replaceState(null, "", hash);
-          function step(now) {
-            var p = Math.min(1, (now - t0) / dur);
-            var ease = 1 - Math.pow(1 - p, 3);
-            window.scrollTo(0, startY + dist * ease);
-            if (p < 1) scrollRaf = requestAnimationFrame(step);
-          }
-          scrollRaf = requestAnimationFrame(step);
+          scrollToHash(hash);
         });
       });
     })();
