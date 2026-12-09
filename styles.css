@@ -1008,15 +1008,8 @@ code {
    ========================================================================== */
 .stack-list {
   display: grid;
-  gap: 0.5rem;
-}
-
-.stack-list.cols-4 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.stack-list.cols-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
 }
 
 .stack-card {
@@ -1561,8 +1554,7 @@ html[data-theme="light"] .stack-card img.invert-on-dark {
     grid-template-columns: 1fr;
   }
 
-  .stack-list.cols-4,
-  .stack-list.cols-3 {
+  .stack-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
