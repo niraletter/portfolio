@@ -732,9 +732,13 @@ summary:active,
 }
 
 .doc-section + .doc-section {
-  margin-top: 3.75rem;
-  padding-top: 2.5rem;
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
   border-top: 1px solid var(--border);
+}
+
+.doc-section > .body-p:last-child {
+  margin-bottom: 0;
 }
 
 .page-header h1 {
@@ -847,7 +851,7 @@ summary:active,
   line-height: 1.35;
   color: var(--text-strong);
   -webkit-text-stroke: var(--title-stroke);
-  margin-bottom: 1rem;
+  margin-bottom: 0.65rem;
   scroll-margin-top: calc(var(--header-height) + 1.75rem);
 }
 
@@ -858,17 +862,17 @@ summary:active,
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin: 2rem 0 0.9rem;
+  margin: 1.4rem 0 0.65rem;
   scroll-margin-top: calc(var(--header-height) + 1.75rem);
 }
 
 .body-p {
   color: var(--text);
   font-size: var(--fs-read);
-  line-height: 1.7;
+  line-height: 1.65;
   max-width: 62ch;
   text-wrap: pretty;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.9rem;
 }
 
 .body-p strong {
@@ -1447,8 +1451,8 @@ html[data-theme="light"] .stack-card img.invert-on-dark {
    Footer
    ========================================================================== */
 .docs-footer {
-  margin-top: 4rem;
-  padding-top: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: var(--fs-meta);
