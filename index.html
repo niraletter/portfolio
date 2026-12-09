@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Nirakar Bogati (N1R4) — Full Stack Engineer. Interactive portfolio featuring 3D WebGL, tech stack, and live visitor cursors." />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfb" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0c0c" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Intro | niraletter.tech</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Crect width='24' height='30' fill='%230c0c0c'/%3E%3Crect x='3' y='3' width='18' height='24' fill='none' stroke='%23fafafa' stroke-width='3'/%3E%3Crect x='8' y='11' width='8' height='10' fill='%236a6a6a'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Pre-paint theme initialization to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("niraletter-theme");
+        var theme = saved === "light" || saved === "dark" ? saved : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div data-site data-page="docs" data-layout="docs" id="site-root">
+    <a href="#content" data-component="skip-link">Skip to content</a>
+
+    <!-- Mobile / Tablet Sticky Top Bar (visible <= 960px) -->
+    <header data-component="topbar">
+      <a href="#intro" data-slot="logo" aria-label="niraletter.tech home">
+        <svg class="brand-mark" width="22" height="28" viewBox="0 0 24 30" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="26" stroke="currentColor" stroke-width="4" />
+          <rect x="8" y="11" width="8" height="11" fill="var(--logo-inner)" />
+        </svg>
+        <span class="brand-word">PORTFOLIO</span>
+      </a>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" data-search-open aria-label="Search (Ctrl K)" title="Search (Ctrl K)">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.75" />
+            <path d="M10.7 10.7L14 14" stroke-linecap="square" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark and light mode" title="Toggle theme (T)">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="8" cy="8" r="3" />
+            <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" stroke-linecap="square" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M13.2 9.8A5.5 5.5 0 0 1 6.2 2.8a5.5 5.5 0 1 0 7 7Z" />
+          </svg>
+        </button>
+        <a href="https://github.com/niraletter" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Desktop Top Section Navigation Bar (matches opencode.ai/docs exact header strip) -->
+    <div data-component="docs-sections" id="desktop-header">
+      <div class="header-left-lockup">
+        <a href="#intro" data-slot="logo" aria-label="niraletter.tech home">
+          <svg class="brand-mark" width="22" height="28" viewBox="0 0 24 30" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="26" stroke="currentColor" stroke-width="4" />
+            <rect x="8" y="11" width="8" height="11" fill="var(--logo-inner)" />
+          </svg>
+          <span class="brand-word">DOCS</span>
+        </a>
+      </div>
+
+      <nav class="header-tabs" aria-label="Primary sections">
+        <ul data-slot="links">
+          <li><a href="#intro" data-top-link="intro" aria-current="page">Overview</a></li>
+          <li><a href="#playground-3d" data-top-link="playground-3d">3D Lab</a></li>
+          <li><a href="#tech-stack" data-top-link="tech-stack">Stack</a></li>
+          <li><a href="#projects" data-top-link="projects">Projects</a></li>
+          <li><a href="#live-cursors" data-top-link="live-cursors">Cursors</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right-controls">
+        <button type="button" class="meta-pill" id="live-count-pill" data-scroll-to="#live-cursors" title="Active visitors on this page">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="header-visitor-count">1 live</span>
+        </button>
+
+        <button type="button" class="meta-pill" data-theme-toggle aria-label="Toggle dark and light mode" title="Toggle theme (T)">
+          <span id="theme-label">DARK</span>
+        </button>
+
+        <span data-slot="divider" aria-hidden="true"></span>
+
+        <a href="https://github.com/niraletter" target="_blank" rel="noopener noreferrer" class="github-mark" aria-label="GitHub @niraletter" title="GitHub @niraletter">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 3-Column Docs Frame -->
+    <div data-slot="frame">
+      <!-- Left Sidebar Navigation -->
+      <aside data-component="sidebar" aria-label="Portfolio navigation">
+        <div class="mobile-nav-bar">
+          <button type="button" id="mobile-nav-toggle" aria-expanded="false">
+            <span id="mobile-nav-current">[-] Intro</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </button>
+        </div>
+
+        <nav data-component="docs-nav" id="sidebar-nav">
+          <div data-slot="group">
+            <ul>
+              <li>
+                <a href="#intro" data-nav-id="intro" aria-current="page">
+                  <span data-slot="box">[<span data-slot="fill"></span>]</span>
+                  <span data-slot="label">Intro</span>
+                </a>
+              </li>
+              <li>
+                <a href="#playground-3d" data-nav-id="playground-3d">
+                  <span data-slot="box">[<span data-slot="fill"></span>]</span>
+                  <span data-slot="label">3D Playground</span>
+                </a>
+              </li>
+              <li>
+                <a href="#tech-stack" data-nav-id="tech-stack">
+                  <span data-slot="box">[<span data-slot="fill"></span>]</span>
+                  <span data-slot="label">Tech Stack</span>
+                </a>
+              </li>
+              <li>
+                <a href="#projects" data-nav-id="projects">
+                  <span data-slot="box">[<span data-slot="fill"></span>]</span>
+                  <span data-slot="label">Projects</span>
+                </a>
+              </li>
+              <li>
+                <a href="#live-cursors" data-nav-id="live-cursors">
+                  <span data-slot="box">[<span data-slot="fill"></span>]</span>
+                  <span data-slot="label">Live Cursors</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div data-slot="group">
+            <span data-slot="group-title">CONFIGURE</span>
+            <ul>
+              <li>
+                <a href="#stack-frontend" data-nav-id="stack-frontend">
+                  <span data-slot="box">[<span data-slot="fill"></span>]</span>
+                  <span data-slot="label">Frontend</span>
+                </a>
+              </li>
+              <li>
+                <a href="#stack-backend" data-nav-id="stack-backend">
+                  <span data-slot="box">[<span data-slot="fill"></span>]</span>
+                  <span data-slot="label">Backend &amp; Data</span>
+                </a>
+              </li>
+              <li>
+                <a href="#stack-systems" data-nav-id="stack-systems">
+                  <span data-slot="box">[<span data-slot="fill"></span>]</span>
+                  <span data-slot="label">Systems &amp; Linux</span>
+                </a>
+              </li>
+              <li>
+                <a href="#cursor-settings" data-nav-id="cursor-settings">
+                  <span data-slot="box">[<span data-slot="fill"></span>]</span>
+                  <span data-slot="label">Pointer &amp; Theme</span>
+                </a>
+              </li>
+              <li>
+                <a href="#contact" data-nav-id="contact">
+                  <span data-slot="box">[<span data-slot="fill"></span>]</span>
+                  <span data-slot="label">Contact</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Center Main Article -->
+      <main id="content" tabindex="-1" data-component="content">
+        <article data-component="docs-article">
+          <!-- INTRO SECTION -->
+          <section id="intro" class="doc-section">
+            <header class="page-header">
+              <h1>Intro</h1>
+              <p data-slot="lead">
+                Nirakar Bogati (<span class="mono-inline">N1R4</span>) is a <strong>Full Stack Engineer</strong> based in Kathmandu, Nepal. Building web platforms, fast backend services, and custom Linux tooling.
+              </p>
+            </header>
+
+            <h2 id="quick-profile">Quick Profile</h2>
+
+            <!-- OpenCode-style Tabbed CLI Block -->
+            <div data-component="code-tabs" class="plate-box" data-cursor-label="CODE // COPY">
+              <div class="code-tabs-header">
+                <div class="code-tabs-list" role="tablist" aria-label="Quick commands">
+                  <button type="button" role="tab" aria-selected="true" data-tab="whoami">whoami</button>
+                  <button type="button" role="tab" aria-selected="false" data-tab="stack">stack</button>
+                  <button type="button" role="tab" aria-selected="false" data-tab="github">github</button>
+                  <button type="button" role="tab" aria-selected="false" data-tab="domain">domain</button>
+                  <button type="button" role="tab" aria-selected="false" data-tab="contact">contact</button>
+                </div>
+                <button type="button" class="copy-btn" id="cli-copy-btn">Copy</button>
+              </div>
+              <div class="code-tabs-body">
+                <pre><code id="cli-code-display">curl -fsSL https://niraletter.tech/ | grep "Full Stack Engineer"</code></pre>
+              </div>
+            </div>
+
+            <p class="body-p">
+              Designed for speed across the entire stack — from crisp <code>TypeScript</code> and interactive <code>WebGL</code> interfaces down to <code>Node.js</code>, <code>Go</code>, <code>Rust</code>, and Arch Linux system utilities.
+            </p>
+
+            <p class="body-p">
+              Move your mouse anywhere across this page to test the adaptive reticle pointer, spin the interactive 3D core below, or watch other visitors roam around live with randomly assigned codenames.
+            </p>
+
+            <ul class="square-list">
+              <li><strong>Role</strong> &mdash; Full Stack Engineer (Frontend, Backend, Systems)</li>
+              <li><strong>Location</strong> &mdash; Kathmandu, Nepal (<span class="mono-inline">UTC+5:45</span>)</li>
+              <li><strong>Domain</strong> &mdash; <a href="https://niraletter.tech">niraletter.tech</a> &middot; <a href="https://github.com/niraletter" target="_blank" rel="noopener noreferrer">github.com/niraletter</a></li>
+              <li><strong>Theme</strong> &mdash; Press <kbd>T</kbd> for Dark / Light mode, or <kbd>Ctrl K</kbd> to jump anywhere</li>
+            </ul>
+          </section>
+
+          <!-- INTERACTIVE 3D PLAYGROUND -->
+          <section id="playground-3d" class="doc-section">
+            <h2>3D Playground</h2>
+            <p class="body-p">
+              An interactive WebGL geometry lab rendered live with Three.js. Drag to orbit, hover to bend the orbital particle field, or click the viewport to fire a wireframe shockwave. Colors adapt automatically between dark and light themes.
+            </p>
+
+            <div class="plate-box stage-plate" data-cursor-label="3D // DRAG OR CLICK">
+              <div class="code-tabs-header">
+                <div class="code-tabs-list" role="tablist" aria-label="3D Geometry">
+                  <button type="button" role="tab" aria-selected="true" data-geo="icosahedron">icosahedron</button>
+                  <button type="button" role="tab" aria-selected="false" data-geo="torus">torus knot</button>
+                  <button type="button" role="tab" aria-selected="false" data-geo="lattice">lattice</button>
+                  <button type="button" role="tab" aria-selected="false" data-geo="galaxy">particles</button>
+                </div>
+                <div class="stage-controls">
+                  <button type="button" class="stage-btn" id="toggle-wireframe" title="Toggle wireframe overlay">wireframe</button>
+                  <button type="button" class="stage-btn" id="pulse-3d" title="Trigger pulse">pulse</button>
+                </div>
+              </div>
+
+              <div class="stage-viewport" id="canvas-3d-wrap">
+                <canvas id="scene-3d"></canvas>
+                <div class="stage-hud-tl">
+                  <span id="hud-geo-name">MESH // ICOSAHEDRON</span>
+                  <span id="hud-fps">60 FPS</span>
+                </div>
+                <div class="stage-hud-bl">
+                  <span>DRAG TO ORBIT &middot; CLICK TO PULSE</span>
+                </div>
+                <div class="stage-hud-br">
+                  <span id="hud-rot">RX 0.00 / RY 0.00</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TECH STACK SECTION -->
+          <section id="tech-stack" class="doc-section">
+            <h2>Tech Stack</h2>
+            <p class="body-p">
+              Core languages, frameworks, and tools used across full stack web engineering, API architecture, and Linux desktop environments.
+            </p>
+
+            <h3 id="stack-frontend">Frontend</h3>
+            <div class="stack-grid">
+              <div class="stack-card" data-cursor-label="STACK // TS">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">TypeScript</span>
+                  <span class="stack-meta">Strict typing</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // REACT">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">React</span>
+                  <span class="stack-meta">UI architecture</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // NEXT">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg" alt="Next.js" class="invert-on-dark" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">Next.js</span>
+                  <span class="stack-meta">Full stack SSR</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // JS">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">JavaScript</span>
+                  <span class="stack-meta">ES2024 &amp; DOM</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // TAILWIND">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">Tailwind CSS</span>
+                  <span class="stack-meta">Design systems</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // THREE.JS">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg" alt="Three.js" class="invert-on-dark" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">Three.js</span>
+                  <span class="stack-meta">WebGL &amp; 3D</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // HTML5">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">HTML5</span>
+                  <span class="stack-meta">Semantic web</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // CSS3">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">CSS3</span>
+                  <span class="stack-meta">Modern layout</span>
+                </div>
+              </div>
+            </div>
+
+            <h3 id="stack-backend">Backend &amp; Data</h3>
+            <div class="stack-grid">
+              <div class="stack-card" data-cursor-label="STACK // NODE">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">Node.js</span>
+                  <span class="stack-meta">APIs &amp; services</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // PYTHON">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">Python</span>
+                  <span class="stack-meta">Backend &amp; scripts</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // GO">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg" alt="Go" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">Go</span>
+                  <span class="stack-meta">CLIs &amp; servers</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // POSTGRES">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">PostgreSQL</span>
+                  <span class="stack-meta">Relational SQL</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // REDIS">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg" alt="Redis" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">Redis</span>
+                  <span class="stack-meta">Caching &amp; pubsub</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // FLUTTER">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" alt="Flutter" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">Flutter</span>
+                  <span class="stack-meta">Cross-platform</span>
+                </div>
+              </div>
+            </div>
+
+            <h3 id="stack-systems">Systems &amp; Linux</h3>
+            <div class="stack-grid">
+              <div class="stack-card" data-cursor-label="STACK // RUST">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg" alt="Rust" class="invert-on-dark" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">Rust</span>
+                  <span class="stack-meta">TUIs &amp; systems</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // DOCKER">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">Docker</span>
+                  <span class="stack-meta">Containers</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // LINUX">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/archlinux/archlinux-original.svg" alt="Arch Linux" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">Arch Linux</span>
+                  <span class="stack-meta">Niri &amp; Omarchy</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // GIT">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">Git</span>
+                  <span class="stack-meta">Version control</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // LUA">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/lua/lua-original.svg" alt="Lua" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">Lua</span>
+                  <span class="stack-meta">Neovim &amp; configs</span>
+                </div>
+              </div>
+              <div class="stack-card" data-cursor-label="STACK // BASH">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" alt="Bash" class="invert-on-dark" loading="lazy" />
+                <div class="stack-info">
+                  <span class="stack-name">Bash / Shell</span>
+                  <span class="stack-meta">Automation</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PROJECTS SECTION (Working on it + fun little interactive thing) -->
+          <section id="projects" class="doc-section">
+            <h2>Projects</h2>
+            <p class="body-p">
+              Working on it. Currently curating full case studies and live demos — while the build compiles, squash the stray bugs escaping the terminal below.
+            </p>
+
+            <div class="plate-box wip-plate" data-cursor-label="PLAY // SQUASH BUGS">
+              <div class="code-tabs-header">
+                <div class="wip-header-left">
+                  <span class="status-badge"><span class="pulse-square"></span> WORKING ON IT</span>
+                  <span class="wip-status-msg" id="wip-status-text">compiling portfolio-projects...</span>
+                </div>
+                <div class="stage-controls">
+                  <span class="wip-score" id="bug-score">SQUASHED 0</span>
+                  <button type="button" class="stage-btn" id="spawn-bug-btn">+ spawn bug</button>
+                </div>
+              </div>
+
+              <div class="wip-arena" id="wip-arena">
+                <div class="wip-progress-wrap">
+                  <div class="wip-progress-row">
+                    <span class="mono-dim" id="wip-task-label">task: shipping cool stuff</span>
+                    <span class="mono-strong" id="wip-pct">99%</span>
+                  </div>
+                  <div class="wip-bar-track">
+                    <div class="wip-bar-fill" id="wip-bar-fill"></div>
+                  </div>
+                </div>
+                <div class="wip-bug-field" id="wip-bug-field" aria-label="Interactive bug squash mini arena">
+                  <div class="wip-hint">click the roaming <code>[bug]</code> tokens before they reach prod</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- LIVE CURSORS & MOUSE TRACKING SECTION -->
+          <section id="live-cursors" class="doc-section">
+            <h2>Live Cursors</h2>
+            <p class="body-p">
+              Pure HTML cannot detect pointer coordinates or sync them across visitors, so this page uses <strong>JavaScript</strong> plus real-time WebSocket pub/sub (and local <code>BroadcastChannel</code> tab sync) to track every visitor's mouse live across the site and assign each visitor a random fun codename.
+            </p>
+
+            <div class="plate-box telemetry-plate" id="cursor-settings">
+              <div class="code-tabs-header">
+                <span class="mono-label">MOUSE TELEMETRY &amp; LIVE ROOM</span>
+                <div class="stage-controls">
+                  <button type="button" class="stage-btn" id="reroll-name-btn">reroll name</button>
+                  <button type="button" class="stage-btn" id="toggle-phantom-btn">spawn bot</button>
+                  <button type="button" class="stage-btn" id="toggle-custom-cursor">pointer: on</button>
+                </div>
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="telemetry-cell">
+                  <span class="cell-label">YOUR CODENAME</span>
+                  <span class="cell-value" id="my-codename">...</span>
+                </div>
+                <div class="telemetry-cell">
+                  <span class="cell-label">POINTER COORDS</span>
+                  <span class="cell-value" id="mouse-coords">0, 0</span>
+                </div>
+                <div class="telemetry-cell">
+                  <span class="cell-label">SURFACE DETECT</span>
+                  <span class="cell-value" id="mouse-surface">IDLE</span>
+                </div>
+                <div class="telemetry-cell">
+                  <span class="cell-label">ROOM STATUS</span>
+                  <span class="cell-value" id="room-status">CONNECTING...</span>
+                </div>
+              </div>
+
+              <div class="visitor-roster-wrap">
+                <span class="cell-label">ACTIVE VISITORS IN ROOM</span>
+                <ul class="visitor-roster" id="visitor-roster"></ul>
+              </div>
+            </div>
+
+            <p class="body-p small-note">
+              Tip: Open <a href="https://niraletter.tech" target="_blank" rel="noopener noreferrer">niraletter.tech</a> in a second browser tab or on your phone to see both named cursors moving together in real time, or press <code>spawn bot</code> above to preview live cursor tracking immediately.
+            </p>
+          </section>
+
+          <!-- CONTACT SECTION -->
+          <section id="contact" class="doc-section">
+            <h2>Contact</h2>
+            <p class="body-p">
+              Open to full stack engineering roles, open source collaborations, and interesting side builds.
+            </p>
+            <ul class="square-list">
+              <li><strong>GitHub</strong> &mdash; <a href="https://github.com/niraletter" target="_blank" rel="noopener noreferrer">github.com/niraletter</a></li>
+              <li><strong>Email</strong> &mdash; <a href="mailto:niraletter0@gmail.com">niraletter0@gmail.com</a></li>
+              <li><strong>Web</strong> &mdash; <a href="https://niraletter.tech">niraletter.tech</a></li>
+            </ul>
+          </section>
+
+          <!-- OpenCode-style Bottom Pagination / Footer -->
+          <footer class="docs-footer">
+            <div class="footer-row">
+              <span>&copy; 2026 Nirakar Bogati (<span class="mono-inline">N1R4</span>)</span>
+              <div class="footer-links">
+                <button type="button" data-theme-toggle class="footer-action">Switch theme</button>
+                <a href="https://github.com/niraletter/portfolio" target="_blank" rel="noopener noreferrer">Source</a>
+              </div>
+            </div>
+          </footer>
+        </article>
+      </main>
+
+      <!-- Right Aside: Search + Contents Rail -->
+      <aside data-component="aside" aria-label="On this page">
+        <div data-component="docs-aside">
+          <button type="button" class="search-trigger" data-search-open data-cursor-label="SEARCH // CTRL K">
+            <span>Search</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+
+          <nav data-component="on-this-page" aria-label="Contents">
+            <span data-slot="heading">CONTENTS</span>
+            <ul id="toc-list">
+              <li><a href="#intro" data-toc-id="intro" aria-current="location">Intro</a></li>
+              <li><a href="#playground-3d" data-toc-id="playground-3d">3D Playground</a></li>
+              <li><a href="#tech-stack" data-toc-id="tech-stack">Tech Stack</a></li>
+              <li data-level="3"><a href="#stack-frontend" data-toc-id="stack-frontend">Frontend</a></li>
+              <li data-level="3"><a href="#stack-backend" data-toc-id="stack-backend">Backend &amp; Data</a></li>
+              <li data-level="3"><a href="#stack-systems" data-toc-id="stack-systems">Systems &amp; Linux</a></li>
+              <li><a href="#projects" data-toc-id="projects">Projects</a></li>
+              <li><a href="#live-cursors" data-toc-id="live-cursors">Live Cursors</a></li>
+              <li><a href="#contact" data-toc-id="contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="aside-mini-card">
+            <span class="aside-mini-title">YOU ARE</span>
+            <div class="aside-mini-name" id="aside-codename">...</div>
+            <div class="aside-mini-coords" id="aside-coords">x: 0 · y: 0</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Search / Command Palette Modal (Ctrl K) -->
+  <div class="palette-backdrop" id="search-modal" hidden>
+    <div class="palette-dialog" role="dialog" aria-modal="true" aria-label="Quick search">
+      <div class="palette-input-row">
+        <input type="text" id="palette-input" placeholder="Search sections, stack, or actions..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <ul class="palette-results" id="palette-results"></ul>
+    </div>
+  </div>
+
+  <!-- Custom Adaptive Background-Reactive Pointer -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <div class="cursor-ring" id="cursor-ring">
+      <span class="cursor-corner tl"></span>
+      <span class="cursor-corner tr"></span>
+      <span class="cursor-corner bl"></span>
+      <span class="cursor-corner br"></span>
+    </div>
+    <div class="cursor-core" id="cursor-core"></div>
+    <div class="cursor-tag" id="cursor-tag"></div>
+  </div>
+
+  <!-- Live Multiplayer Remote Cursors Layer -->
+  <div id="remote-cursors-layer" aria-hidden="true"></div>
+
+  <!-- Three.js (ES module) & MQTT over WebSockets (lightweight CDN, zero build needed) -->
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js" defer></script>
+  <script type="module" src="./scene3d.js"></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
