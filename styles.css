@@ -305,10 +305,7 @@ summary:active,
 }
 
 .header-main {
-  width: 100%;
-  max-width: calc(48rem + 5rem);
-  margin: 0 auto;
-  padding-inline: 2.5rem;
+  padding-inline: 2.75rem var(--edge);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -598,14 +595,12 @@ summary:active,
    Main Article Column
    ========================================================================== */
 .docs-content {
-  padding: 2.25rem 2.5rem 5rem;
+  padding: 2rem var(--edge) 5rem 2.75rem;
   min-width: 0;
 }
 
 .docs-article {
-  width: 100%;
   max-width: 48rem;
-  margin: 0 auto;
 }
 
 .doc-section {
