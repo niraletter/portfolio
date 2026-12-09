@@ -45,9 +45,14 @@
         </nav>
 
         <div class="header-controls">
-          <button type="button" id="theme-toggle-btn" class="theme-pill" title="Toggle Dark / Light (press T to cycle Linux themes)">
-            <span class="theme-dot" aria-hidden="true"></span>
-            <span id="theme-pill-label">DARK</span>
+          <button type="button" id="theme-toggle-btn" class="theme-icon-btn" aria-label="Toggle dark and light theme" title="Toggle Dark / Light (press T to cycle Linux themes)">
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+              <circle cx="8" cy="8" r="3" />
+              <path d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5M3.4 3.4L4.5 4.5M11.5 11.5L12.6 12.6M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6" />
+            </svg>
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13.2 9.8A5.5 5.5 0 0 1 6.2 2.8a5.5 5.5 0 1 0 7 7Z" />
+            </svg>
           </button>
 
           <span class="header-divider" aria-hidden="true"></span>
@@ -310,7 +315,6 @@
       ];
       var root = document.documentElement;
       var pillBtn = document.getElementById("theme-toggle-btn");
-      var pillLabel = document.getElementById("theme-pill-label");
       var cycleBtn = document.getElementById("cycle-theme-btn");
       var toast = document.getElementById("theme-toast");
       var toastTimer;
@@ -323,7 +327,6 @@
         var found = themes.find(function (t) { return t.id === id; }) || themes[0];
         root.setAttribute("data-theme", found.id);
         try { localStorage.setItem("n1r4-theme", found.id); } catch (e) {}
-        if (pillLabel) pillLabel.textContent = found.id === "light" ? "LIGHT" : "DARK";
         if (notify && toast) {
           toast.textContent = "[T] " + found.name;
           toast.classList.add("is-visible");

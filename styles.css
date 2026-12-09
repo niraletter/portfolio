@@ -531,44 +531,48 @@ summary:active,
   gap: 0.75rem;
 }
 
-.theme-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
+.theme-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
   height: 1.9rem;
-  padding: 0 0.65rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  background: var(--bg-weak);
-  user-select: none;
+  color: var(--text-strong);
+  opacity: 0.85;
   transition:
-    color 150ms ease,
-    border-color 150ms ease,
-    background-color 150ms ease,
+    opacity 150ms ease,
     transform 240ms var(--ease-spring),
     box-shadow 180ms ease;
 }
 
-.theme-pill:hover {
-  color: var(--text-strong);
-  border-color: var(--border-strong);
-  background: var(--bg-weaker);
-  transform: translateY(-1px);
+.theme-icon-btn:hover {
+  opacity: 1;
+  transform: translateY(-1px) scale(1.06);
 }
 
-.theme-pill:active {
-  transform: translateY(1px) scale(0.94);
+.theme-icon-btn:active {
+  transform: scale(0.9);
   box-shadow: 0 0 0 4px var(--press-halo);
 }
 
-.theme-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--accent);
-  display: inline-block;
+.theme-icon-btn svg {
+  grid-area: 1 / 1;
+  transition: opacity 160ms ease, transform 220ms var(--ease-spring);
+}
+
+/* Dark & Linux dark themes show sun icon; light theme shows moon icon */
+.theme-icon-btn .icon-moon {
+  opacity: 0;
+  transform: rotate(-30deg) scale(0.75);
+}
+
+html[data-theme="light"] .theme-icon-btn .icon-sun {
+  opacity: 0;
+  transform: rotate(30deg) scale(0.75);
+}
+
+html[data-theme="light"] .theme-icon-btn .icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
 }
 
 .header-divider {
