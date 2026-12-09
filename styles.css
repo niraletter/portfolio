@@ -1004,76 +1004,62 @@ code {
 }
 
 /* ==========================================================================
-   Tech Stack Grid (Clean Tactile Hover & Press)
+   Tech Stack (Clean Minimal Chips — Icon + Name Only)
    ========================================================================== */
-.stack-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-  border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
+.stack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .stack-card {
-  position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.95rem 1rem;
+  gap: 0.55rem;
+  padding: 0.45rem 0.75rem;
   background: var(--bg);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  color: var(--text-strong);
   cursor: var(--mac-pointer);
   user-select: none;
   transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    transform 240ms var(--ease-spring),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 220ms var(--ease-spring),
     box-shadow 180ms ease;
 }
 
-.stack-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid transparent;
-  pointer-events: none;
-  transition: border-color 160ms ease;
-}
-
 .stack-card:hover {
-  z-index: 2;
   background: var(--bg-weak);
-  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
   box-shadow: var(--press-shadow);
 }
 
-.stack-card:hover::after {
-  border-color: var(--border-strong);
-}
-
 .stack-card:active {
-  z-index: 3;
   background: var(--bg-weaker);
-  transform: translateY(1px) scale(0.96);
+  transform: translateY(1px) scale(0.95);
   box-shadow: 0 0 0 3px var(--press-halo);
 }
 
 .stack-card img {
-  width: 28px;
-  height: 28px;
+  width: 18px;
+  height: 18px;
   object-fit: contain;
   flex-shrink: 0;
-  filter: saturate(0.8);
-  transition: transform 220ms var(--ease-spring), filter 180ms ease;
+  filter: saturate(0.85);
+  transition: transform 200ms var(--ease-spring), filter 160ms ease;
 }
 
 .stack-card:hover img {
-  transform: scale(1.14) rotate(-3deg);
-  filter: saturate(1.12);
+  transform: scale(1.14);
+  filter: saturate(1.15);
 }
 
 .stack-card:active img {
-  transform: scale(0.95);
+  transform: scale(0.94);
 }
 
 .stack-card img.invert-on-dark {
@@ -1082,28 +1068,6 @@ code {
 
 html[data-theme="light"] .stack-card img.invert-on-dark {
   filter: none;
-}
-
-.stack-info {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.stack-name {
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-  color: var(--text-strong);
-  line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.stack-meta {
-  font-size: var(--fs-micro);
-  color: var(--text-weak);
-  line-height: 1.3;
 }
 
 /* ==========================================================================
