@@ -24,7 +24,7 @@
     <!-- Sticky Top Header Bar -->
     <header class="site-header">
       <div class="header-left">
-        <a href="#intro" class="brand-signature" aria-label="N1R4 home">
+        <a href="/" class="brand-signature" aria-label="N1R4 home">
           <span class="sig-text">N1R4</span>
           <svg class="sig-flourish" viewBox="0 0 116 14" fill="none" aria-hidden="true">
             <path class="sig-stroke" d="M3 10.5C24 4.2 66 2.2 108 6.8C92 8.2 76 9.8 64 11.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -366,11 +366,12 @@
         markActive(hash);
         var headerH = (document.querySelector(".site-header")?.offsetHeight || 72) + 28;
         var startY = window.scrollY;
-        var endY = Math.max(0, target.getBoundingClientRect().top + startY - headerH);
+        var endY = hash === "#intro" ? 0 : Math.max(0, target.getBoundingClientRect().top + startY - headerH);
         var dist = endY - startY;
         var dur = 220;
         var t0 = performance.now();
-        history.replaceState(null, "", hash);
+        var nextUrl = hash === "#intro" ? (location.pathname + location.search) : hash;
+        history.replaceState(null, "", nextUrl);
         function step(now) {
           var p = Math.min(1, (now - t0) / dur);
           var ease = 1 - Math.pow(1 - p, 3);
@@ -397,6 +398,14 @@
 
       applyTheme(currentId(), false);
       markActive(location.hash || "#intro");
+
+      var logoLink = document.querySelector(".brand-signature");
+      if (logoLink) {
+        logoLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          scrollToHash("#intro");
+        });
+      }
 
       document.querySelectorAll('a[href^="#"]').forEach(function (link) {
         link.addEventListener("click", function (e) {
