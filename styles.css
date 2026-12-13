@@ -848,7 +848,7 @@ html[data-theme="light"] .theme-icon-btn .icon-moon {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin: 1.4rem 0 0.65rem;
+  margin: 1rem 0 0.45rem;
   scroll-margin-top: calc(var(--header-height) + 1.75rem);
 }
 
@@ -1040,6 +1040,18 @@ code {
   flex-shrink: 0;
   filter: saturate(0.85);
   transition: transform 200ms var(--ease-spring), filter 160ms ease;
+}
+
+.stack-card .dual-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.stack-card .dual-icon img {
+  width: 15px;
+  height: 15px;
 }
 
 .stack-card:hover img {
